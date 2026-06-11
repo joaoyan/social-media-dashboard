@@ -4,9 +4,13 @@ Dashboard visual de métricas de redes sociais, desenvolvido com HTML5, CSS3 e J
 
 ![Dashboard Preview](https://img.shields.io/badge/status-online-brightgreen) ![HTML](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white) ![CSS](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) ![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?logo=chartdotjs&logoColor=white)
 
-## 🔗 Demo ao vivo
+## 🚀 Como Usar
+
+Acesse diretamente pelo navegador:
 
 👉 [joaoyan.github.io/social-media-dashboard](https://joaoyan.github.io/social-media-dashboard)
+
+Ou clone o repositório e abra o arquivo `index.html`.
 
 ## 📋 Sobre o projeto
 
@@ -32,24 +36,6 @@ Ideal para gestores de social media, analistas de marketing e pequenos negócios
 | CSS3 | Layout, responsividade e dark mode |
 | JavaScript (ES6) | Lógica e interatividade |
 | [Chart.js 4.4](https://www.chartjs.org/) | Gráficos de barras e rosca |
-
-## 📁 Estrutura do projeto
-
-```
-social-media-dashboard/
-└── index.html    # Arquivo único com HTML, CSS e JS
-```
-
-## 🚀 Como rodar localmente
-
-```bash
-git clone https://github.com/joaoyan/social-media-dashboard.git
-cd social-media-dashboard
-# Abra o index.html no navegador
-open index.html
-```
-
-Não precisa de servidor ou dependências — basta abrir o arquivo no navegador.
 
 ## 📈 Métricas exibidas
 
