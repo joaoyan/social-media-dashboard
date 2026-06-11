@@ -60,12 +60,12 @@ Não precisa de servidor ou dependências — basta abrir o arquivo no navegador
 - **Cliques no link** da bio
 - **Variação percentual** em relação ao mês anterior
 
-## 👤 Autor
+## 👨‍💻 Autor
+Feito por **João Yan**
 
-**João Yan Lucena**
-- GitHub: [@joaoyan](https://github.com/joaoyan)
-- LinkedIn: [linkedin.com/in/joaoyan](https://www.linkedin.com/in/joaoyan/)
-- Email: joaoyanlucena@gmail.com
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/joaoyan/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/joaoyan)
+
 
 ---
 
