@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Dashboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --surface2: #f1f3f5;
+      --border: rgba(0,0,0,0.08);
+      --text: #1a1a1a;
+      --text2: #6b7280;
+      --text3: #9ca3af;
+      --blue: #378ADD;
+      --green: #639922;
+      --amber: #EF9F27;
+      --purple: #7F77DD;
+      --coral: #D85A30;
+      --radius: 10px;
+      --radius-lg: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111213;
+        --surface: #1c1d1f;
+        --surface2: #252628;
+        --border: rgba(255,255,255,0.08);
+        --text: #f1f1f1;
+        --text2: #9ca3af;
+        --text3: #6b7280;
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    header p {
+      font-size: 14px;
+      color: var(--text2);
+      margin-top: 2px;
+    }
+
+    .badge {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface2);
+      color: var(--text2);
+      border: 0.5px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .badge.live {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .badge.live { background: #14532d; color: #86efac; }
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .metric {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--text2);
+      margin-bottom: 8px;
+    }
+
+    .metric-value {
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1;
+    }
+
+    .metric-delta {
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .delta-up { color: #16a34a; }
+    .delta-down { color: #dc2626; }
+
+    @media (prefers-color-scheme: dark) {
+      .delta-up { color: #4ade80; }
+      .delta-down { color: #f87171; }
+    }
+
+    .charts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text2);
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .platform-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .platform-row:last-child { margin-bottom: 0; }
+
+    .platform-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .platform-info { flex: 1; min-width: 0; }
+
+    .platform-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .bar-bg {
+      height: 5px;
+      background: var(--surface2);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 1s ease;
+    }
+
+    .platform-val {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .post-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .post-row:last-child { border-bottom: none; }
+
+    .post-rank {
+      font-size: 12px;
+      color: var(--text3);
+      width: 18px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .post-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .post-text {
+      flex: 1;
+      font-size: 13px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .post-stat {
+      font-size: 12px;
+      color: var(--text2);
+      white-space: nowrap;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--text2);
+    }
+
+    .legend span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    canvas { display: block; }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 12px;
+      color: var(--text3);
+    }
+
+    footer a { color: var(--blue); text-decoration: none; }
+
+    @media (max-width: 500px) {
+      .metric-value { font-size: 20px; }
+      body { padding: 1rem 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <div>
+        <h1>Social Media Dashboard</h1>
+        <p>Visão geral de desempenho — Junho 2026</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="badge live">● Ao vivo</span>
+        <span class="badge">Últimos 30 dias</span>
+      </div>
+    </header>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Seguidores totais</div>
+        <div class="metric-value">24.3K</div>
+        <div class="metric-delta delta-up">↑ +8.2% este mês</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Engajamento médio</div>
+        <div class="metric-value">4.7%</div>
+        <div class="metric-delta delta-up">↑ +1.1% este mês</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Alcance total</div>
+        <div class="metric-value">89.6K</div>
+        <div class="metric-delta delta-up">↑ +15.4% este mês</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Impressões</div>
+        <div class="metric-value">142K</div>
+        <div class="metric-delta delta-down">↓ -2.3% este mês</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Posts publicados</div>
+        <div class="metric-value">38</div>
+        <div class="metric-delta delta-up">↑ +6 vs mês anterior</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Cliques no link</div>
+        <div class="metric-value">1.8K</div>
+        <div class="metric-delta delta-up">↑ +22% este mês</div>
+      </div>
+    </div>
+
+    <div class="charts">
+      <div class="card">
+        <div class="card-title">Seguidores por plataforma</div>
+        <div class="platform-row">
+          <div class="platform-icon" style="background:#e7f0ff;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#378ADD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#378ADD"/></svg>
+          </div>
+          <div class="platform-info">
+            <div class="platform-name">Instagram</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:78%;background:#378ADD;"></div></div>
+          </div>
+          <span class="platform-val">12.4K</span>
+        </div>
+        <div class="platform-row">
+          <div class="platform-icon" style="background:#e8f5e9;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#639922" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+          </div>
+          <div class="platform-info">
+            <div class="platform-name">TikTok</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:52%;background:#639922;"></div></div>
+          </div>
+          <span class="platform-val">7.8K</span>
+        </div>
+        <div class="platform-row">
+          <div class="platform-icon" style="background:#f3eeff;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7F77DD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </div>
+          <div class="platform-info">
+            <div class="platform-name">Facebook</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:26%;background:#7F77DD;"></div></div>
+          </div>
+          <span class="platform-val">3.2K</span>
+        </div>
+        <div class="platform-row">
+          <div class="platform-icon" style="background:#fff3e0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF9F27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div class="platform-info">
+            <div class="platform-name">LinkedIn</div>
+            <div class="bar-bg"><div class="bar-fill" style="width:6%;background:#EF9F27;"></div></div>
+          </div>
+          <span class="platform-val">900</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Engajamento — últimos 7 dias</div>
+        <div class="legend">
+          <span><span class="legend-dot" style="background:#378ADD;"></span>Curtidas</span>
+          <span><span class="legend-dot" style="background:#639922;"></span>Comentários</span>
+          <span><span class="legend-dot" style="background:#EF9F27;"></span>Compartilhamentos</span>
+        </div>
+        <div style="position:relative;width:100%;height:180px;">
+          <canvas id="engChart" role="img" aria-label="Gráfico de barras agrupadas com curtidas, comentários e compartilhamentos por dia da semana">Curtidas, comentários e compartilhamentos de segunda a domingo.</canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="charts">
+      <div class="card">
+        <div class="card-title">Posts com melhor desempenho</div>
+        <div class="post-row">
+          <span class="post-rank">1</span>
+          <div class="post-dot" style="background:#378ADD;"></div>
+          <span class="post-text">Dica de produtividade no trabalho remoto</span>
+          <span class="post-stat">4.2K alcance</span>
+        </div>
+        <div class="post-row">
+          <span class="post-rank">2</span>
+          <div class="post-dot" style="background:#639922;"></div>
+          <span class="post-text">Tutorial de configuração rápida</span>
+          <span class="post-stat">3.8K alcance</span>
+        </div>
+        <div class="post-row">
+          <span class="post-rank">3</span>
+          <div class="post-dot" style="background:#EF9F27;"></div>
+          <span class="post-text">Bastidores do processo criativo</span>
+          <span class="post-stat">3.1K alcance</span>
+        </div>
+        <div class="post-row">
+          <span class="post-rank">4</span>
+          <div class="post-dot" style="background:#7F77DD;"></div>
+          <span class="post-text">Post interativo — pergunta ao público</span>
+          <span class="post-stat">2.9K alcance</span>
+        </div>
+        <div class="post-row">
+          <span class="post-rank">5</span>
+          <div class="post-dot" style="background:#D85A30;"></div>
+          <span class="post-text">Lançamento de produto parceiro</span>
+          <span class="post-stat">2.4K alcance</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Distribuição de alcance</div>
+        <div style="position:relative;width:100%;height:200px;">
+          <canvas id="pieChart" role="img" aria-label="Gráfico de rosca com distribuição de alcance por plataforma">Instagram 52%, TikTok 31%, Facebook 12%, LinkedIn 5%.</canvas>
+        </div>
+        <div class="legend" style="margin-top:14px;justify-content:center;">
+          <span><span class="legend-dot" style="background:#378ADD;"></span>Instagram 52%</span>
+          <span><span class="legend-dot" style="background:#639922;"></span>TikTok 31%</span>
+          <span><span class="legend-dot" style="background:#7F77DD;"></span>Facebook 12%</span>
+          <span><span class="legend-dot" style="background:#EF9F27;"></span>LinkedIn 5%</span>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Desenvolvido por <a href="https://github.com/joaoyan" target="_blank">João Yan</a> · Projeto de portfólio · <a href="https://github.com/joaoyan/social-media-dashboard" target="_blank">Ver no GitHub</a>
+    </footer>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script>
+    const days = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+
+    new Chart(document.getElementById('engChart'), {
+      type: 'bar',
+      data: {
+        labels: days,
+        datasets: [
+          { label: 'Curtidas', data: [320,480,390,510,420,680,590], backgroundColor: '#378ADD', borderRadius: 3, borderSkipped: false },
+          { label: 'Comentários', data: [45,72,58,89,63,110,95], backgroundColor: '#639922', borderRadius: 3, borderSkipped: false },
+          { label: 'Compartilhamentos', data: [28,41,35,52,38,74,61], backgroundColor: '#EF9F27', borderRadius: 3, borderSkipped: false }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 11 }, color: '#9ca3af' } },
+          y: { grid: { color: 'rgba(128,128,128,0.1)' }, ticks: { font: { size: 11 }, color: '#9ca3af' } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('pieChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Instagram','TikTok','Facebook','LinkedIn'],
+        datasets: [{
+          data: [52, 31, 12, 5],
+          backgroundColor: ['#378ADD','#639922','#7F77DD','#EF9F27'],
+          borderWidth: 0,
+          hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        cutout: '68%'
+      }
+    });
+  </script>
+</body>
+</html>
